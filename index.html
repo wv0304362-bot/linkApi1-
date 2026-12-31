@@ -7,7 +7,6 @@ body{margin:0;background:radial-gradient(ellipse at 85% -15%,#44162c,transparent
 button,input,textarea,select{font:inherit}button{cursor:pointer}
 .hidden{display:none!important}
 .muted{color:var(--m)}
-/* Telas iniciais dedicadas (Cadastro principal e Login Admin) */
 .gate{min-height:100vh;display:grid;place-items:center;padding:18px}
 .gate-card{width:min(460px,100%);background:var(--p);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 60px #0009}
 .gate-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -25,7 +24,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .user-chip{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px}
 .main-col{display:flex;flex-direction:column;min-width:0}
 .top{position:sticky;top:0;background:#090a0ee6;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:15}
-.top-in{max-width:1320px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.top-in{max-width:1320px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.burger{background:var(--p2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 11px;font-size:16px;line-height:1}
 .search{flex:1;max-width:560px}
 .search input,.field input,.field textarea,.field select{width:100%;background:#0b0d14;color:var(--t);border:1px solid var(--line);border-radius:11px;padding:10px 12px;outline:none}
 .search input:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--r)}
@@ -39,7 +39,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .hero h1{font-size:clamp(26px,4vw,40px);line-height:1.1;margin:0 0 8px}
 .hero p{margin:0;color:var(--m);max-width:560px}
 .mark{font-size:64px;font-weight:950;color:#ffffff10;letter-spacing:4px}
-.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
 .head h2,.head h3{margin:0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
 .tab{border:1px solid var(--line);border-radius:999px;background:var(--p);color:var(--m);padding:7px 14px;font-size:13px}
@@ -59,19 +59,23 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .actions{display:flex;gap:8px}
 .actions button{flex:1}
 .empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--m);grid-column:1/-1}
-.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 16px}
 .kpi{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:15px;position:relative;overflow:hidden}
 .kpi::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--r),var(--accent))}
 .kpi small{color:var(--m);font-size:12px;display:block}
 .kpi strong{font-size:26px;display:block;margin-top:4px}
 .kpi .sub{font-size:11px;color:var(--m);margin-top:4px}
-.panel-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.admin-tab{background:var(--p2);border:1px solid var(--line);color:var(--m);padding:8px 13px;border-radius:10px;font-size:13px;font-weight:700}
+.admin-tab.active{background:linear-gradient(135deg,#7e22ce,#db2777);color:#fff;border-color:transparent}
+.panel-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
 .card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:16px}
 .section{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{display:grid;gap:5px;margin:10px 0}
 .field label{font-size:12.5px;color:var(--m)}
 .field textarea{min-height:80px}
+.apk-box{background:#0b0d14;border:1px dashed var(--line);border-radius:12px;padding:11px;font-size:12.5px;color:var(--m);margin-top:8px}
 .item{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
 .item p{margin:3px 0 0;font-size:12px;color:var(--m)}
 .bar-row{margin:10px 0}
@@ -81,9 +85,12 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
 .dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .dot.off{background:#64748b}
-.notice{padding:11px 12px;background:#251a10;border:1px solid #62431f;border-radius:11px;color:#f2cb86;font-size:12.5px;margin:10px 0}
+.notice{padding:10px 12px;background:#251a10;border:1px solid #62431f;border-radius:11px;color:#f2cb86;font-size:12.5px;margin:10px 0}
 .progress{height:7px;background:#272c3d;border-radius:999px;overflow:hidden;margin:10px 0}
 .progress i{display:block;background:linear-gradient(90deg,var(--accent),var(--r));height:100%;width:0}
+.drawer{position:fixed;inset:0;background:#000a;z-index:60;display:none}
+.drawer.show{display:block}
+.drawer-panel{width:min(280px,84vw);height:100%;background:#0d0f17;border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px}
 .modal{position:fixed;inset:0;background:#000c;z-index:50;display:none;place-items:center;padding:14px}
 .modal.show{display:grid}
 .dialog{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(720px,100%);max-height:92vh;overflow:auto}
@@ -124,10 +131,10 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
   .two{grid-template-columns:1fr}
   .item{flex-direction:column;align-items:flex-start}
 }
-@media(min-width:961px){.brand-m{display:none}}
+@media(min-width:961px){.brand-m,.burger{display:none}}
 </style></head><body>
 
-<!-- TELA 1 (ABRE LOGO AO ENTRAR): CADASTRO PRINCIPAL -->
+<!-- TELA 1: CADASTRO PRINCIPAL -->
 <section class="gate" id="gate-auth">
   <div class="gate-card">
     <div class="gate-top">
@@ -135,25 +142,21 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
       <span class="pill">CADASTRO</span>
     </div>
     <p class="muted" style="margin:0 0 12px">Crie sua conta ou entre para acessar a loja de aplicativos.</p>
-
     <div class="auth-tabs">
       <button class="auth-tab active" type="button" id="tabRegister">Cadastrar conta</button>
       <button class="auth-tab" type="button" id="tabSignIn">Entrar</button>
     </div>
-
     <div id="registerBox">
       <div class="field"><label>Seu nome</label><input id="regName" placeholder="Como você quer aparecer"></div>
       <div class="field"><label>E-mail *</label><input id="regEmail" type="email" placeholder="voce@email.com"></div>
       <div class="field"><label>Senha (mín. 6 caracteres) *</label><input id="regPass" type="password" placeholder="Crie uma senha"></div>
       <button class="btn" id="registerBtn" style="width:100%">Criar conta na loja</button>
     </div>
-
     <div id="signInBox" class="hidden">
       <div class="field"><label>E-mail *</label><input id="loginEmail" type="email" placeholder="voce@email.com"></div>
       <div class="field"><label>Senha *</label><input id="loginPass" type="password" placeholder="Sua senha"></div>
       <button class="btn" id="emailLoginBtn" style="width:100%">Entrar com e-mail</button>
     </div>
-
     <div class="section" style="margin-top:14px;padding-top:12px">
       <button class="btn alt" id="google" style="width:100%">Continuar com Google</button>
       <button class="btn alt" id="guest" style="width:100%;margin-top:8px">Entrar como visitante</button>
@@ -163,7 +166,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
   </div>
 </section>
 
-<!-- TELA 2 (PRÓPRIA): LOGIN DO ADMINISTRADOR (ID + 6 QUADRADINHOS) -->
+<!-- TELA 2: LOGIN DO ADMINISTRADOR -->
 <section class="gate hidden" id="gate-admin">
   <div class="gate-card">
     <div class="gate-top">
@@ -171,10 +174,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
       <button class="close" type="button" id="backToGateAuth">Voltar</button>
     </div>
     <p class="muted" style="margin:0 0 12px">Acesso restrito ao painel administrativo.</p>
-    <div class="field">
-      <label>ID do Administrador</label>
-      <input id="adminIdInput" placeholder="Digite seu ID" autocomplete="off">
-    </div>
+    <div class="field"><label>ID do Administrador</label><input id="adminIdInput" placeholder="Digite seu ID" autocomplete="off"></div>
     <div class="field">
       <label>Senha (6 caracteres — pode colar direto)</label>
       <div class="pin-box" id="pinBox">
@@ -191,7 +191,18 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
   </div>
 </section>
 
-<!-- APLICAÇÃO PRINCIPAL (LOJA, RANKINGS E PAINEL ADMIN) -->
+<!-- DRAWER 3 BARRINHAS (MOBILE) -->
+<div class="drawer" id="drawer">
+  <div class="drawer-panel">
+    <div class="brand"><span>ZERYX <b>STORE</b></span><button class="close" id="closeDrawer">✕</button></div>
+    <div class="nav-group" id="drawerNav"></div>
+    <div class="side-foot">
+      <button class="btn red small" id="drawerLogout">Sair da conta</button>
+    </div>
+  </div>
+</div>
+
+<!-- APLICAÇÃO PRINCIPAL -->
 <div class="shell hidden" id="appShell">
   <aside class="side">
     <div class="brand"><span>ZERYX <b>STORE</b></span><span class="pill">LIVE</span></div>
@@ -203,7 +214,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
     <div class="side-foot">
       <div class="user-chip">
         <div><span class="dot off" id="myDot"></span><b id="whoLabel">Visitante</b></div>
-        <div class="muted" id="whoSub" style="margin-top:3px">Sem sessão ativa</div>
+        <div class="muted" id="whoSub" style="margin-top:3px">Sessão salva</div>
       </div>
       <button class="btn alt small" id="openAuthSide">Sair / Trocar conta</button>
     </div>
@@ -212,6 +223,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
   <div class="main-col">
     <header class="top">
       <div class="top-in">
+        <button class="burger" type="button" id="openDrawer" aria-label="Menu">☰</button>
         <div class="brand-m">ZERYX <b>STORE</b></div>
         <div class="search"><input id="search" placeholder="Pesquisar aplicativos, categorias ou versões..."></div>
         <button class="btn purple small hidden" id="topAdminBtn">Painel Admin</button>
@@ -220,12 +232,12 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
     </header>
 
     <main class="wrap">
-      <!-- VIEW 1: LOJA -->
+      <!-- LOJA -->
       <section id="view-store">
         <section class="hero">
           <div>
             <h1>Seu próximo app<br>está aqui.</h1>
-            <p>Aplicativos, ferramentas e novidades em um só lugar — com cadastro principal, avaliações e download direto de APK.</p>
+            <p>Aplicativos, ferramentas e novidades em um só lugar — com cadastro, avaliações e download direto de APK.</p>
           </div>
           <div class="mark">ZRX</div>
         </section>
@@ -234,26 +246,20 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
         <section class="grid" id="apps"><div class="empty">Conectando ao Firebase...</div></section>
       </section>
 
-      <!-- VIEW 2: RANKINGS EM TEMPO REAL -->
+      <!-- RANKINGS -->
       <section id="view-rankings" class="hidden">
         <div class="head"><h2>Rankings em tempo real</h2><span class="muted">Atualização automática via Firebase</span></div>
         <div class="panel-grid">
-          <div class="card">
-            <h3>Mais visualizados</h3>
-            <div id="rankViews"></div>
-          </div>
-          <div class="card">
-            <h3>Mais estrelas &amp; comentários</h3>
-            <div id="rankStars"></div>
-          </div>
+          <div class="card"><h3>Mais visualizados</h3><div id="rankViews"></div></div>
+          <div class="card"><h3>Mais estrelas &amp; comentários</h3><div id="rankStars"></div></div>
         </div>
       </section>
 
-      <!-- VIEW 3: TELA PRÓPRIA DE ADMINISTRADOR -->
+      <!-- PAINEL ADMIN COM TELAS PRÓPRIAS -->
       <section id="view-admin" class="hidden">
         <div class="head">
           <div>
-            <h2>⚙ Tela Administrativa · ZERYX</h2>
+            <h2>⚙ Painel Administrativo</h2>
             <span class="muted" id="adminWho"></span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -261,18 +267,27 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
             <button class="btn red small" id="hideAdmin">Sair do Admin</button>
           </div>
         </div>
-        <div class="notice">A autorização real de escrita deve permanecer nas regras do Firebase.</div>
 
         <div class="dash-grid">
-          <div class="kpi"><small>Aplicativos ativos</small><strong id="nApps">0</strong><div class="sub">Publicação automática</div></div>
-          <div class="kpi"><small>Usuários online agora</small><strong id="nOnline">0</strong><div class="sub" id="nOfflineText">Offline: 0 · Total: 0</div></div>
-          <div class="kpi"><small>Comentários pendentes</small><strong id="nPending">0</strong><div class="sub">Moderação ativa</div></div>
-          <div class="kpi"><small>Downloads solicitados</small><strong id="nDownloads">0</strong><div class="sub" id="nViewsTotal">0 visualizações</div></div>
+          <div class="kpi"><small>Apps ativos</small><strong id="nApps">0</strong><div class="sub">Loja em tempo real</div></div>
+          <div class="kpi"><small>Online agora</small><strong id="nOnline">0</strong><div class="sub" id="nOfflineText">Offline: 0 · Total: 0</div></div>
+          <div class="kpi"><small>Pendentes</small><strong id="nPending">0</strong><div class="sub">Comentários</div></div>
+          <div class="kpi"><small>Downloads</small><strong id="nDownloads">0</strong><div class="sub" id="nViewsTotal">0 views</div></div>
         </div>
 
-        <div class="panel-grid">
+        <div class="admin-tabs" id="adminTabs">
+          <button class="admin-tab active" data-atab="publish">Publicar App</button>
+          <button class="admin-tab" data-atab="apps">Apps</button>
+          <button class="admin-tab" data-atab="presence">Presença</button>
+          <button class="admin-tab" data-atab="rankings">Rankings</button>
+          <button class="admin-tab" data-atab="moderation">Moderação</button>
+          <button class="admin-tab" data-atab="activity">Atividade</button>
+        </div>
+
+        <!-- SUB-TELA 1: PUBLICAR APP + PRÉVIA -->
+        <div class="panel-grid" id="atab-publish">
           <div class="card">
-            <h3 id="formTitle">Publicar aplicativo (Nome + Foto + APK)</h3>
+            <h3 id="formTitle">Adicionar / Atualizar aplicativo</h3>
             <input type="hidden" id="editId">
             <div class="two">
               <div class="field"><label>Nome *</label><input id="name" maxlength="70" placeholder="Ex: Zeryx Booster"></div>
@@ -283,29 +298,48 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
               <div class="field"><label>Versão *</label><input id="version" placeholder="1.0.0"></div>
               <div class="field"><label>Foto / Capa</label><input id="image" type="file" accept="image/*"></div>
             </div>
-            <div class="field"><label>Arquivo APK *</label><input id="apk" type="file" accept=".apk,application/vnd.android.package-archive"></div>
-            <p class="muted" id="uploadHint">Ao salvar, o app vai para a loja automaticamente com foto e APK.</p>
+            <div class="field"><label>Arquivo APK *</label><input id="apk" type="file" accept=".apk"></div>
+            <div class="apk-box" id="apkPreview">Nenhum arquivo APK selecionado.</div>
+            <p class="muted" id="uploadHint">Ao salvar, o app vai para a loja automaticamente.</p>
             <div class="progress hidden" id="progress"><i id="bar"></i></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn" id="save">Publicar / Salvar</button>
+              <button class="btn" id="save">Salvar aplicativo</button>
               <button class="btn alt" id="clear">Limpar</button>
             </div>
           </div>
 
           <div class="card">
-            <h3>Presença em tempo real (Online / Offline)</h3>
-            <p class="muted">Pessoas que entraram no painel e na loja.</p>
-            <div id="presenceList"></div>
-            <div class="section">
-              <h3>Top apps (Views · Estrelas · Comentários)</h3>
-              <div id="adminRank"></div>
-            </div>
+            <h3>Prévia de como vai ficar na loja</h3>
+            <article class="app" style="margin-top:10px">
+              <div class="cover"><img id="prevImg" class="hidden" alt="Prévia"><span id="prevIcon">▣</span><span class="badge-v" id="prevVer">v1.0.0</span></div>
+              <div class="body">
+                <h3 id="prevName">Nome do aplicativo</h3>
+                <div class="meta" id="prevCat">Outros</div>
+                <div class="stars">★★★★★ <span class="muted">Novo (0)</span></div>
+                <p id="prevDesc">Descrição do aplicativo aparecerá aqui.</p>
+                <div class="actions"><button class="btn alt small" type="button">Detalhes</button><button class="btn small" type="button">Baixar APK</button></div>
+              </div>
+            </article>
           </div>
         </div>
 
-        <div class="card section"><h3>Aplicativos cadastrados</h3><div id="adminApps"></div></div>
-        <div class="card section"><h3>Moderação de comentários</h3><div id="moderation"></div></div>
-        <div class="card section"><h3>Atividade detalhada da loja</h3><div id="activity"></div></div>
+        <!-- SUB-TELA 2: APPS -->
+        <div class="card hidden" id="atab-apps"><h3>Aplicativos cadastrados</h3><div id="adminApps"></div></div>
+
+        <!-- SUB-TELA 3: PRESENÇA -->
+        <div class="card hidden" id="atab-presence"><h3>Presença em tempo real (Online / Offline)</h3><div id="presenceList"></div></div>
+
+        <!-- SUB-TELA 4: RANKINGS -->
+        <div class="panel-grid hidden" id="atab-rankings">
+          <div class="card"><h3>Mais visualizados</h3><div id="adminRankViews"></div></div>
+          <div class="card"><h3>Mais estrelas &amp; comentários</h3><div id="adminRankStars"></div></div>
+        </div>
+
+        <!-- SUB-TELA 5: MODERAÇÃO -->
+        <div class="card hidden" id="atab-moderation"><h3>Moderação de comentários</h3><div id="moderation"></div></div>
+
+        <!-- SUB-TELA 6: ATIVIDADE -->
+        <div class="card hidden" id="atab-activity"><h3>Atividade detalhada da loja</h3><div id="activity"></div></div>
       </section>
     </main>
 
@@ -320,7 +354,6 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
   <button id="mAuthBtn"><span>Sair</span></button>
 </nav>
 
-<!-- MODAL DETALHES -->
 <div class="modal" id="detail"><div class="dialog"><div class="dialogtop"><h2 id="detailName"></h2><button class="close" data-close="detail">Fechar</button></div><div id="detailBody"></div></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -330,15 +363,15 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 <script>
 const firebaseConfig={apiKey:"AIzaSyCrfAmxz3pWM0mqVX4vl0recXfNnqKPJIQ",authDomain:"zrx-destroyer.firebaseapp.com",databaseURL:"https://zrx-destroyer-default-rtdb.firebaseio.com",projectId:"zrx-destroyer",storageBucket:"zrx-destroyer.firebasestorage.app",messagingSenderId:"531221558351",appId:"1:531221558351:web:05d695bc293f089d00e63a",measurementId:"G-J92GS9RDN3"};
 const ADMIN_UID="COLOQUE_AQUI_O_UID_ADMIN";
-// Salvo codificado no código (não aparece escrito na tela)
 const _aId=atob("QGxvdHV6aW52NQ==");
 const _aKey=atob("enJ4LXdjdA==").replace(/[^a-zA-Z0-9]/g,"").toLowerCase();
-let localAdmin=sessionStorage.getItem("zrx_admin")==="1";
-let enteredGate=sessionStorage.getItem("zrx_entered")==="1";
+
+let localAdmin=localStorage.getItem("zrx_admin")==="1";
+let enteredGate=localStorage.getItem("zrx_entered")==="1";
 
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database(),store=firebase.storage();
-let user=null,admin=false,apps={},reviews={},presence={},eventsViews={},eventsDl={},category="Todos",currentView="store";
+let user=null,admin=false,apps={},reviews={},presence={},eventsViews={},eventsDl={},category="Todos",currentView="store",currentAdminTab="publish",uploading=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stars=n=>"★".repeat(Math.max(0,Math.min(5,Math.round(n||0))))+"☆".repeat(5-Math.max(0,Math.min(5,Math.round(n||0))));
@@ -366,6 +399,13 @@ function syncGates(){
   }
 }
 
+function setAdminTab(tab){
+  currentAdminTab=tab;
+  ["publish","apps","presence","rankings","moderation","activity"].forEach(t=>$("atab-"+t).classList.toggle("hidden",t!==tab));
+  document.querySelectorAll("[data-atab]").forEach(b=>b.classList.toggle("active",b.dataset.atab===tab));
+  renderAdmin();
+}
+
 function setView(v){
   if(v==="admin"&&!admin)v="store";
   currentView=v;
@@ -373,6 +413,7 @@ function setView(v){
   document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
   if(v==="rankings")renderRankings();
   if(v==="admin"&&admin)renderAdmin();
+  $("drawer").classList.remove("show");
 }
 
 function updateAdminState(){
@@ -380,12 +421,9 @@ function updateAdminState(){
   $("navAdmin").classList.toggle("hidden",!admin);
   $("mNavAdmin").classList.toggle("hidden",!admin);
   $("topAdminBtn").classList.toggle("hidden",!admin);
-  const logged=!!user||localAdmin;
-  $("authBtn").textContent=logged?"Sair":"Entrar";
-  $("openAuthSide").textContent=logged?"Sair / Trocar conta":"Cadastrar / Entrar";
   $("whoLabel").textContent=admin?"Administrador":(user?(user.isAnonymous?"Visitante":(user.displayName||user.email||"Conta")):"Visitante");
-  $("whoSub").textContent=user?user.uid.slice(0,12)+"...":(admin?"Sessão admin ativa":"Sessão visitante");
-  $("myDot").className="dot "+(logged?"on":"off");
+  $("whoSub").textContent=user?user.uid.slice(0,12)+"...":(admin?"Sessão admin salva":"Sessão salva");
+  $("myDot").className="dot "+((user||localAdmin)?"on":"off");
   syncGates();
   if(admin&&currentView==="store")setView("admin");
   else if(!admin&&currentView==="admin")setView("store");
@@ -428,14 +466,16 @@ function renderRankings(){
   const byViews=[...entries].sort((a,b)=>viewsCount(b[0])-viewsCount(a[0]));
   const byStars=[...entries].sort((a,b)=>(avg(b[0])-avg(a[0]))||(allReviewsCount(b[0])-allReviewsCount(a[0])));
   const maxV=Math.max(1,...byViews.map(([id])=>viewsCount(id)));
-  $("rankViews").innerHTML=byViews.length?byViews.map(([id,a],i)=>{
+  const htmlV=byViews.length?byViews.map(([id,a],i)=>{
     const v=viewsCount(id);
     return `<div class="bar-row"><div class="bar-top"><span>#${i+1} <b>${esc(a.name)}</b></span><span>${v} views</span></div><div class="bar-track"><div class="bar-fill" style="width:${(v/maxV)*100}%"></div></div></div>`;
   }).join(""):'<p class="muted">Sem aplicativos ainda.</p>';
-  $("rankStars").innerHTML=byStars.length?byStars.map(([id,a],i)=>{
+  const htmlS=byStars.length?byStars.map(([id,a],i)=>{
     const av=avg(id),rc=allReviewsCount(id);
     return `<div class="item"><div><b>#${i+1} ${esc(a.name)}</b><p>${rc} comentário(s) · ${dlCount(id)} downloads</p></div><div class="stars">★ ${av.toFixed(1)}</div></div>`;
   }).join(""):'<p class="muted">Sem avaliações ainda.</p>';
+  $("rankViews").innerHTML=htmlV;$("rankStars").innerHTML=htmlS;
+  $("adminRankViews").innerHTML=htmlV;$("adminRankStars").innerHTML=htmlS;
 }
 
 function detail(id){
@@ -468,20 +508,14 @@ async function triggerApkDownload(url,filename){
     const blob=await res.blob();
     const a=document.createElement("a");
     const objUrl=URL.createObjectURL(blob);
-    a.href=objUrl;
-    a.download=filename.endsWith(".apk")?filename:filename+".apk";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    a.href=objUrl;a.download=filename.endsWith(".apk")?filename:filename+".apk";
+    document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(objUrl),4000);
-  }catch(e){
-    window.open(url,"_blank","noopener");
-  }
+  }catch(e){window.open(url,"_blank","noopener")}
 }
 
 async function download(id,url){
-  const a=apps[id];
-  url=url||a?.fileUrl;
+  const a=apps[id];url=url||a?.fileUrl;
   if(!url)return msg("APK indisponível para este aplicativo.");
   db.ref("events/downloads/"+id).push({uid:user?.uid||(localAdmin?"admin":"guest"),at:Date.now(),version:a?.version||""}).catch(()=>{});
   const safeName=((a?.name||"app").replace(/[^a-zA-Z0-9_-]/g,"_")+"_v"+(a?.version||"1")+".apk");
@@ -489,14 +523,13 @@ async function download(id,url){
 }
 
 async function review(id){
-  if(!user){enteredGate=false;sessionStorage.removeItem("zrx_entered");syncGates();return}
+  if(!user){msg("Faça login com conta para avaliar.");return}
   const ref=db.ref(`reviews/${id}/${user.uid}`);
   if((await ref.once("value")).exists())return msg("Você já enviou uma avaliação para este app.");
   const comment=$("comment").value.trim();
   if(comment.length<3)return msg("Escreva um comentário com pelo menos 3 caracteres.");
   await ref.set({uid:user.uid,displayName:user.isAnonymous?"Visitante":(user.displayName||user.email||"Usuário"),rating:Number($("rating").value),comment,status:"pending",createdAt:Date.now()});
-  modal("detail",false);
-  msg("Comentário enviado para moderação.");
+  modal("detail",false);msg("Comentário enviado para moderação.");
 }
 
 function renderAdmin(){
@@ -512,10 +545,9 @@ function renderAdmin(){
   }).sort((a,b)=>(b.isOnline-a.isOnline)||(b.lastSeen-a.lastSeen));
   const onlineCount=presList.filter(x=>x.isOnline).length;
   const offlineCount=presList.length-onlineCount;
-  $("nOnline").textContent=onlineCount;
-  $("pillOnline").textContent=onlineCount;
+  $("nOnline").textContent=onlineCount;$("pillOnline").textContent=onlineCount;
   $("nOfflineText").textContent=`Offline: ${offlineCount} · Total: ${presList.length}`;
-  $("presenceList").innerHTML=presList.length?presList.slice(0,12).map(p=>`<div class="item"><div><span class="dot ${p.isOnline?"on":"off"}"></span><b>${esc(p.name)}</b><p>${p.role==="admin"?"Admin":"Usuário"} · ${p.isOnline?"Online agora":"Offline"}</p></div><span class="pill">${p.isOnline?"ONLINE":"OFFLINE"}</span></div>`).join(""):'<p class="muted">Aguardando conexões em tempo real...</p>';
+  $("presenceList").innerHTML=presList.length?presList.map(p=>`<div class="item"><div><span class="dot ${p.isOnline?"on":"off"}"></span><b>${esc(p.name)}</b><p>${p.role==="admin"?"Admin":"Usuário"} · ${p.isOnline?"Online agora":"Offline"}</p></div><span class="pill">${p.isOnline?"ONLINE":"OFFLINE"}</span></div>`).join(""):'<p class="muted">Aguardando conexões...</p>';
 
   let pending=[];
   Object.entries(reviews).forEach(([id,rs])=>Object.entries(rs||{}).forEach(([uid,r])=>{if(r.status==="pending")pending.push({id,uid,r})}));
@@ -527,10 +559,7 @@ function renderAdmin(){
     totalDl+=d;totalV+=v;
     return {id,name:apps[id].name,v,d,av,rc};
   }).sort((a,b)=>b.v-a.v);
-  $("nDownloads").textContent=totalDl;
-  $("nViewsTotal").textContent=totalV+" visualizações";
-
-  $("adminRank").innerHTML=rows.length?rows.slice(0,5).map((r,i)=>`<div class="item"><div><b>#${i+1} ${esc(r.name)}</b><p>${r.v} views · ${r.rc} comentários · ${r.d} downloads</p></div><div class="stars">★ ${r.av.toFixed(1)}</div></div>`).join(""):'<p class="muted">Sem dados ainda.</p>';
+  $("nDownloads").textContent=totalDl;$("nViewsTotal").textContent=totalV+" views";
 
   $("adminApps").innerHTML=keys.map(id=>{
     const a=apps[id];
@@ -543,22 +572,48 @@ function renderAdmin(){
   $("moderation").querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>moderate(b.dataset.ok,"approved"));
   $("moderation").querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>moderate(b.dataset.no,"rejected"));
 
-  $("activity").innerHTML=rows.map(r=>`<div class="item"><div><b>${esc(r.name)}</b><p>${r.v} visualizações · ${r.d} downloads solicitados · ★ ${r.av.toFixed(1)} (${r.rc} comentários)</p></div></div>`).join("")||'<p class="muted">Sem atividade.</p>';
+  $("activity").innerHTML=rows.map(r=>`<div class="item"><div><b>${esc(r.name)}</b><p>${r.v} views · ${r.d} downloads · ★ ${r.av.toFixed(1)} (${r.rc} comentários)</p></div></div>`).join("")||'<p class="muted">Sem atividade.</p>';
+  renderRankings();
 }
+
+// Prévia ao vivo de foto + APK + textos
+function updatePreview(){
+  $("prevName").textContent=$("name").value.trim()||"Nome do aplicativo";
+  $("prevCat").textContent=$("category").value.trim()||"Outros";
+  $("prevVer").textContent="v"+($("version").value.trim()||"1.0.0");
+  $("prevDesc").textContent=$("description").value.trim()||"Descrição do aplicativo aparecerá aqui.";
+  const img=$("image").files[0];
+  if(img){
+    const url=URL.createObjectURL(img);
+    $("prevImg").src=url;$("prevImg").classList.remove("hidden");$("prevIcon").classList.add("hidden");
+  }
+  const apk=$("apk").files[0];
+  if(apk){
+    const mb=(apk.size/(1024*1024)).toFixed(2);
+    $("apkPreview").textContent=`APK pronto: ${apk.name} (${mb} MB)`;
+  }else{
+    $("apkPreview").textContent="Nenhum arquivo APK selecionado.";
+  }
+}
+["name","category","version","description"].forEach(id=>$(id).addEventListener("input",updatePreview));
+$("image").addEventListener("change",updatePreview);
+$("apk").addEventListener("change",updatePreview);
 
 async function moderate(key,status){const [id,uid]=key.split("|");await db.ref(`reviews/${id}/${uid}/status`).set(status);renderAdmin()}
 function edit(id){
   const a=apps[id];if(!a)return;
   $("editId").value=id;$("name").value=a.name||"";$("category").value=a.category||"";$("description").value=a.description||"";$("version").value=a.version||"";
   $("formTitle").textContent="Editar / atualizar versão";
-  $("uploadHint").textContent="Envie somente o APK novo para atualizar; deixe vazio para manter o atual.";
-  setView("admin");$("name").scrollIntoView({behavior:"smooth"});
+  if(a.imageUrl){$("prevImg").src=a.imageUrl;$("prevImg").classList.remove("hidden");$("prevIcon").classList.add("hidden")}
+  $("apkPreview").textContent=a.fileUrl?"APK atual já salvo (envie outro apenas para atualizar)":"Nenhum APK";
+  setView("admin");setAdminTab("publish");updatePreview();
 }
 function clearForm(){
   ["editId","name","category","description","version","image","apk"].forEach(id=>$(id).value="");
-  $("formTitle").textContent="Publicar aplicativo (Nome + Foto + APK)";
-  $("uploadHint").textContent="Ao salvar, o app vai para a loja automaticamente com foto e APK.";
+  $("formTitle").textContent="Adicionar / Atualizar aplicativo";
+  $("prevImg").classList.add("hidden");$("prevIcon").classList.remove("hidden");
   $("bar").style.width="0%";$("progress").classList.add("hidden");
+  updatePreview();
 }
 function upload(file,path){
   const task=store.ref(path).put(file);
@@ -566,13 +621,13 @@ function upload(file,path){
   return new Promise((resolve,reject)=>task.on("state_changed",s=>$("bar").style.width=(s.bytesTransferred/s.totalBytes*100)+"%",reject,async()=>resolve(await task.snapshot.ref.getDownloadURL())));
 }
 async function save(){
-  if(!admin)return;
+  if(!admin||uploading)return;
   const name=$("name").value.trim(),version=$("version").value.trim(),id=$("editId").value||db.ref("apps").push().key;
   const old=apps[id]||{},apk=$("apk").files[0],img=$("image").files[0],now=Date.now();
   if(!name||!version)return msg("Informe nome e versão.");
   if(!old.fileUrl&&!apk)return msg("Selecione o arquivo APK.");
   if(apk&&!apk.name.toLowerCase().endsWith(".apk"))return msg("O arquivo precisa ter extensão .apk.");
-  $("save").disabled=true;
+  uploading=true;$("save").disabled=true;
   try{
     let fileUrl=old.fileUrl||"",imageUrl=old.imageUrl||"";
     if(apk)fileUrl=await upload(apk,`apks/${id}/${now}_${apk.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`);
@@ -583,29 +638,22 @@ async function save(){
     await db.ref("apps/"+id).set({name,category:$("category").value.trim()||"Outros",description:$("description").value.trim(),version,fileUrl,imageUrl,published:true,createdAt:old.createdAt||now,updatedAt:now,versions});
     msg("Aplicativo publicado na loja!");
     clearForm();
-  }catch(e){msg("Erro: "+e.message)}finally{$("save").disabled=false;$("progress").classList.add("hidden")}
+  }catch(e){msg("Erro: "+e.message)}finally{uploading=false;$("save").disabled=false;$("progress").classList.add("hidden")}
 }
 async function removeApp(id){
   if(!confirm("Excluir o aplicativo e suas avaliações?"))return;
   await db.ref("apps/"+id).remove();await db.ref("reviews/"+id).remove();
 }
 
-// 6 quadradinhos senha admin (colar zrx-wct ou zrxwct)
+// 6 quadradinhos senha admin
 const pinInputs=[...document.querySelectorAll("#pinBox input")];
 pinInputs.forEach((inp,i)=>{
   inp.addEventListener("input",()=>{
     let val=inp.value.replace(/[^a-zA-Z0-9]/g,"").toLowerCase();
-    if(val.length>1){
-      val.slice(0,6).split("").forEach((ch,idx)=>{if(pinInputs[idx])pinInputs[idx].value=ch});
-      pinInputs[Math.min(val.length,5)].focus();return;
-    }
-    inp.value=val;
-    if(val&&i<5)pinInputs[i+1].focus();
+    if(val.length>1){val.slice(0,6).split("").forEach((ch,idx)=>{if(pinInputs[idx])pinInputs[idx].value=ch});pinInputs[Math.min(val.length,5)].focus();return}
+    inp.value=val;if(val&&i<5)pinInputs[i+1].focus();
   });
-  inp.addEventListener("keydown",e=>{
-    if(e.key==="Backspace"&&!inp.value&&i>0)pinInputs[i-1].focus();
-    if(e.key==="Enter")tryAdminLogin();
-  });
+  inp.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!inp.value&&i>0)pinInputs[i-1].focus();if(e.key==="Enter")tryAdminLogin()});
   inp.addEventListener("paste",e=>{
     e.preventDefault();
     const txt=(e.clipboardData||window.clipboardData).getData("text").replace(/[^a-zA-Z0-9]/g,"").toLowerCase();
@@ -619,14 +667,14 @@ function tryAdminLogin(){
   const codeVal=pinInputs.map(p=>p.value).join("").toLowerCase();
   if(idVal===_aId&&codeVal===_aKey){
     localAdmin=true;enteredGate=true;
-    sessionStorage.setItem("zrx_admin","1");sessionStorage.setItem("zrx_entered","1");
+    localStorage.setItem("zrx_admin","1");localStorage.setItem("zrx_entered","1");
     $("adminGateMsg").textContent="";$("adminIdInput").value="";pinInputs.forEach(p=>p.value="");
-    updateAdminState();setView("admin");
+    updateAdminState();setView("admin");setAdminTab("publish");
   }else{$("adminGateMsg").textContent="ID ou senha inválidos."}
 }
 
 function startPresence(){
-  const clientId=user?.uid||(localAdmin?"admin_session":("guest_"+(sessionStorage.getItem("zrx_gid")||(sessionStorage.setItem("zrx_gid",Math.random().toString(36).slice(2,10)),sessionStorage.getItem("zrx_gid")))));
+  const clientId=user?.uid||(localAdmin?"admin_session":("guest_"+(localStorage.getItem("zrx_gid")||(localStorage.setItem("zrx_gid",Math.random().toString(36).slice(2,10)),localStorage.getItem("zrx_gid")))));
   const ref=db.ref("presence/"+clientId);
   const payload={name:user?(user.isAnonymous?"Visitante":(user.displayName||user.email||"Conta")):(localAdmin?"Administrador":"Visitante"),role:admin?"admin":"user",online:true,lastSeen:Date.now()};
   ref.set(payload).catch(()=>{});
@@ -634,59 +682,70 @@ function startPresence(){
   setInterval(()=>ref.update({online:true,role:admin?"admin":"user",lastSeen:Date.now()}).catch(()=>{}),35000);
 }
 
-// Navegação entre telas iniciais
+// Drawer 3 barrinhas
+function buildDrawer(){
+  $("drawerNav").innerHTML=`
+    <button class="nav-btn ${currentView==="store"?"active":""}" data-dview="store">Loja de Apps</button>
+    <button class="nav-btn ${currentView==="rankings"?"active":""}" data-dview="rankings">Rankings</button>
+    ${admin?`
+      <button class="nav-btn ${currentView==="admin"&&currentAdminTab==="publish"?"active":""}" data-atab-d="publish">Admin · Publicar App</button>
+      <button class="nav-btn ${currentView==="admin"&&currentAdminTab==="apps"?"active":""}" data-atab-d="apps">Admin · Apps</button>
+      <button class="nav-btn ${currentView==="admin"&&currentAdminTab==="presence"?"active":""}" data-atab-d="presence">Admin · Presença</button>
+      <button class="nav-btn ${currentView==="admin"&&currentAdminTab==="rankings"?"active":""}" data-atab-d="rankings">Admin · Rankings</button>
+      <button class="nav-btn ${currentView==="admin"&&currentAdminTab==="moderation"?"active":""}" data-atab-d="moderation">Admin · Moderação</button>
+      <button class="nav-btn ${currentView==="admin"&&currentAdminTab==="activity"?"active":""}" data-atab-d="activity">Admin · Atividade</button>
+    `:""}
+  `;
+  $("drawerNav").querySelectorAll("[data-dview]").forEach(b=>b.onclick=()=>setView(b.dataset.dview));
+  $("drawerNav").querySelectorAll("[data-atab-d]").forEach(b=>b.onclick=()=>{setView("admin");setAdminTab(b.dataset.atab-d)});
+}
+$("openDrawer").onclick=()=>{buildDrawer();$("drawer").classList.add("show")};
+$("closeDrawer").onclick=()=>$("drawer").classList.remove("show");
+$("drawer").onclick=e=>{if(e.target===$("drawer"))$("drawer").classList.remove("show")};
+
 $("goAdminGate").onclick=()=>{$("gate-auth").classList.add("hidden");$("gate-admin").classList.remove("hidden");$("adminIdInput").focus()};
 $("backToGateAuth").onclick=()=>{$("gate-admin").classList.add("hidden");$("gate-auth").classList.remove("hidden")};
+$("tabRegister").onclick=()=>{$("tabRegister").classList.add("active");$("tabSignIn").classList.remove("active");$("registerBox").classList.remove("hidden");$("signInBox").classList.add("hidden");$("gateMsg").textContent=""};
+$("tabSignIn").onclick=()=>{$("tabSignIn").classList.add("active");$("tabRegister").classList.remove("active");$("signInBox").classList.remove("hidden");$("registerBox").classList.add("hidden");$("gateMsg").textContent=""};
 
-// Cadastro & Login
-$("tabRegister").onclick=()=>{
-  $("tabRegister").classList.add("active");$("tabSignIn").classList.remove("active");
-  $("registerBox").classList.remove("hidden");$("signInBox").classList.add("hidden");$("gateMsg").textContent="";
-};
-$("tabSignIn").onclick=()=>{
-  $("tabSignIn").classList.add("active");$("tabRegister").classList.remove("active");
-  $("signInBox").classList.remove("hidden");$("registerBox").classList.add("hidden");$("gateMsg").textContent="";
-};
 $("registerBtn").onclick=async()=>{
   const name=$("regName").value.trim(),email=$("regEmail").value.trim(),pass=$("regPass").value;
   if(!email||pass.length<6)return $("gateMsg").textContent="Informe e-mail e senha (mín. 6 caracteres).";
-  try{
-    const cred=await auth.createUserWithEmailAndPassword(email,pass);
-    if(name)await cred.user.updateProfile({displayName:name});
-    enteredGate=true;sessionStorage.setItem("zrx_entered","1");
-    syncGates();msg("Conta criada com sucesso!");
-  }catch(e){$("gateMsg").textContent=e.message}
+  try{const cred=await auth.createUserWithEmailAndPassword(email,pass);if(name)await cred.user.updateProfile({displayName:name});enteredGate=true;localStorage.setItem("zrx_entered","1");syncGates();msg("Conta criada com sucesso!")}catch(e){$("gateMsg").textContent=e.message}
 };
 $("emailLoginBtn").onclick=async()=>{
   const email=$("loginEmail").value.trim(),pass=$("loginPass").value;
   if(!email||!pass)return $("gateMsg").textContent="Preencha e-mail e senha.";
-  try{
-    await auth.signInWithEmailAndPassword(email,pass);
-    enteredGate=true;sessionStorage.setItem("zrx_entered","1");
-    syncGates();
-  }catch(e){$("gateMsg").textContent=e.message}
+  try{await auth.signInWithEmailAndPassword(email,pass);enteredGate=true;localStorage.setItem("zrx_entered","1");syncGates()}catch(e){$("gateMsg").textContent=e.message}
 };
 
 $("adminLoginBtn").onclick=tryAdminLogin;
 $("adminIdInput").addEventListener("keydown",e=>{if(e.key==="Enter")pinInputs[0].focus()});
+document.querySelectorAll("[data-atab]").forEach(b=>b.onclick=()=>setAdminTab(b.dataset.atab));
 $("topAdminBtn").onclick=()=>setView("admin");
 $("backToStore").onclick=()=>setView("store");
-$("hideAdmin").onclick=()=>{localAdmin=false;sessionStorage.removeItem("zrx_admin");updateAdminState();setView("store")};
+$("hideAdmin").onclick=()=>{localAdmin=false;localStorage.removeItem("zrx_admin");updateAdminState();setView("store")};
 
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
 $("save").onclick=save;$("clear").onclick=clearForm;$("search").oninput=render;
+
 async function handleLogout(){
   localAdmin=false;enteredGate=false;
-  sessionStorage.removeItem("zrx_admin");sessionStorage.removeItem("zrx_entered");
+  localStorage.removeItem("zrx_admin");localStorage.removeItem("zrx_entered");
   if(user)await auth.signOut().catch(()=>{});
   updateAdminState();
 }
-$("authBtn").onclick=handleLogout;$("openAuthSide").onclick=handleLogout;$("mAuthBtn").onclick=handleLogout;
+$("authBtn").onclick=handleLogout;$("openAuthSide").onclick=handleLogout;$("mAuthBtn").onclick=handleLogout;$("drawerLogout").onclick=handleLogout;
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>modal(b.dataset.close,false));
-$("google").onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());enteredGate=true;sessionStorage.setItem("zrx_entered","1");syncGates()}catch(e){$("gateMsg").textContent=e.message}};
-$("guest").onclick=async()=>{try{await auth.signInAnonymously();enteredGate=true;sessionStorage.setItem("zrx_entered","1");syncGates()}catch(e){$("gateMsg").textContent=e.message}};
+$("google").onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());enteredGate=true;localStorage.setItem("zrx_entered","1");syncGates()}catch(e){$("gateMsg").textContent=e.message}};
+$("guest").onclick=async()=>{try{await auth.signInAnonymously();enteredGate=true;localStorage.setItem("zrx_entered","1");syncGates()}catch(e){$("gateMsg").textContent=e.message}};
 
-auth.onAuthStateChanged(u=>{user=u;if(u){enteredGate=true;sessionStorage.setItem("zrx_entered","1")}updateAdminState();startPresence()});
+auth.onAuthStateChanged(u=>{
+  user=u;
+  if(u){enteredGate=true;localStorage.setItem("zrx_entered","1")}
+  if(!uploading)updateAdminState();
+  startPresence();
+});
 db.ref("apps").on("value",s=>{apps=s.val()||{};render()});
 db.ref("reviews").on("value",s=>{reviews=s.val()||{};render()});
 db.ref("presence").on("value",s=>{presence=s.val()||{};if(admin&&currentView==="admin")renderAdmin()});
