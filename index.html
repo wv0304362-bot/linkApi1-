@@ -7,6 +7,12 @@ body{margin:0;background:radial-gradient(ellipse at 85% -15%,#44162c,transparent
 button,input,textarea,select{font:inherit}button{cursor:pointer}
 .hidden{display:none!important}
 .muted{color:var(--m)}
+/* Telas iniciais dedicadas (Cadastro principal e Login Admin) */
+.gate{min-height:100vh;display:grid;place-items:center;padding:18px}
+.gate-card{width:min(460px,100%);background:var(--p);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 60px #0009}
+.gate-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.gate-top h1{margin:0;font-size:21px;letter-spacing:.5px}
+.gate-top b{color:var(--r)}
 .shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
 .side{position:sticky;top:0;height:100vh;background:#0d0f17;border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:14px;z-index:20}
 .brand{font-weight:950;letter-spacing:2px;font-size:20px;display:flex;align-items:center;justify-content:space-between;padding:4px 6px}
@@ -90,7 +96,6 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .pin-box{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:8px 0 12px}
 .pin-box input{width:100%;aspect-ratio:1/1;text-align:center;font-size:20px;font-weight:800;text-transform:lowercase;background:#0c0e14;color:var(--t);border:1px solid var(--line);border-radius:10px;outline:none;padding:0}
 .pin-box input:focus{border-color:var(--r);box-shadow:0 0 0 2px #df354433}
-.admin-toggle{background:none;border:0;color:var(--m);font-size:12px;text-decoration:underline;padding:0;margin-top:12px;display:inline-block}
 .footer{text-align:center;border-top:1px solid var(--line);color:var(--m);padding:20px;font-size:12px;margin-top:26px}
 .mobile-nav{display:none}
 @media(max-width:960px){
@@ -121,7 +126,73 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 }
 @media(min-width:961px){.brand-m{display:none}}
 </style></head><body>
-<div class="shell">
+
+<!-- TELA 1 (ABRE LOGO AO ENTRAR): CADASTRO PRINCIPAL -->
+<section class="gate" id="gate-auth">
+  <div class="gate-card">
+    <div class="gate-top">
+      <h1>ZERYX <b>STORE</b></h1>
+      <span class="pill">CADASTRO</span>
+    </div>
+    <p class="muted" style="margin:0 0 12px">Crie sua conta ou entre para acessar a loja de aplicativos.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" type="button" id="tabRegister">Cadastrar conta</button>
+      <button class="auth-tab" type="button" id="tabSignIn">Entrar</button>
+    </div>
+
+    <div id="registerBox">
+      <div class="field"><label>Seu nome</label><input id="regName" placeholder="Como você quer aparecer"></div>
+      <div class="field"><label>E-mail *</label><input id="regEmail" type="email" placeholder="voce@email.com"></div>
+      <div class="field"><label>Senha (mín. 6 caracteres) *</label><input id="regPass" type="password" placeholder="Crie uma senha"></div>
+      <button class="btn" id="registerBtn" style="width:100%">Criar conta na loja</button>
+    </div>
+
+    <div id="signInBox" class="hidden">
+      <div class="field"><label>E-mail *</label><input id="loginEmail" type="email" placeholder="voce@email.com"></div>
+      <div class="field"><label>Senha *</label><input id="loginPass" type="password" placeholder="Sua senha"></div>
+      <button class="btn" id="emailLoginBtn" style="width:100%">Entrar com e-mail</button>
+    </div>
+
+    <div class="section" style="margin-top:14px;padding-top:12px">
+      <button class="btn alt" id="google" style="width:100%">Continuar com Google</button>
+      <button class="btn alt" id="guest" style="width:100%;margin-top:8px">Entrar como visitante</button>
+      <button class="btn purple" id="goAdminGate" style="width:100%;margin-top:12px">Tela de Administrador</button>
+    </div>
+    <p id="gateMsg" class="muted" style="margin-top:10px"></p>
+  </div>
+</section>
+
+<!-- TELA 2 (PRÓPRIA): LOGIN DO ADMINISTRADOR (ID + 6 QUADRADINHOS) -->
+<section class="gate hidden" id="gate-admin">
+  <div class="gate-card">
+    <div class="gate-top">
+      <h1>ZERYX <b>ADMIN</b></h1>
+      <button class="close" type="button" id="backToGateAuth">Voltar</button>
+    </div>
+    <p class="muted" style="margin:0 0 12px">Acesso restrito ao painel administrativo.</p>
+    <div class="field">
+      <label>ID do Administrador</label>
+      <input id="adminIdInput" placeholder="Digite seu ID" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Senha (6 caracteres — pode colar direto)</label>
+      <div class="pin-box" id="pinBox">
+        <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 1">
+        <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 2">
+        <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 3">
+        <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 4">
+        <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 5">
+        <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 6">
+      </div>
+    </div>
+    <button class="btn purple" id="adminLoginBtn" style="width:100%">Entrar no Painel Administrativo</button>
+    <p id="adminGateMsg" class="muted" style="margin-top:10px"></p>
+  </div>
+</section>
+
+<!-- APLICAÇÃO PRINCIPAL (LOJA, RANKINGS E PAINEL ADMIN) -->
+<div class="shell hidden" id="appShell">
   <aside class="side">
     <div class="brand"><span>ZERYX <b>STORE</b></span><span class="pill">LIVE</span></div>
     <div class="nav-group">
@@ -134,7 +205,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
         <div><span class="dot off" id="myDot"></span><b id="whoLabel">Visitante</b></div>
         <div class="muted" id="whoSub" style="margin-top:3px">Sem sessão ativa</div>
       </div>
-      <button class="btn alt small" id="openAuthSide">Entrar / Cadastrar</button>
+      <button class="btn alt small" id="openAuthSide">Sair / Trocar conta</button>
     </div>
   </aside>
 
@@ -144,7 +215,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
         <div class="brand-m">ZERYX <b>STORE</b></div>
         <div class="search"><input id="search" placeholder="Pesquisar aplicativos, categorias ou versões..."></div>
         <button class="btn purple small hidden" id="topAdminBtn">Painel Admin</button>
-        <button class="btn alt small" id="authBtn">Entrar / Cadastrar</button>
+        <button class="btn alt small" id="authBtn">Sair</button>
       </div>
     </header>
 
@@ -190,7 +261,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
             <button class="btn red small" id="hideAdmin">Sair do Admin</button>
           </div>
         </div>
-        <div class="notice">A autorização real de escrita deve permanecer nas regras do Firebase. O ID administrativo fica oculto na interface.</div>
+        <div class="notice">A autorização real de escrita deve permanecer nas regras do Firebase.</div>
 
         <div class="dash-grid">
           <div class="kpi"><small>Aplicativos ativos</small><strong id="nApps">0</strong><div class="sub">Publicação automática</div></div>
@@ -242,66 +313,15 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
   </div>
 </div>
 
-<nav class="mobile-nav">
+<nav class="mobile-nav hidden" id="mobileNav">
   <button class="active" data-view="store"><span>Loja</span></button>
   <button data-view="rankings"><span>Rankings</span></button>
   <button class="hidden" data-view="admin" id="mNavAdmin"><span>Admin</span></button>
-  <button id="mAuthBtn"><span>Conta</span></button>
+  <button id="mAuthBtn"><span>Sair</span></button>
 </nav>
 
 <!-- MODAL DETALHES -->
 <div class="modal" id="detail"><div class="dialog"><div class="dialogtop"><h2 id="detailName"></h2><button class="close" data-close="detail">Fechar</button></div><div id="detailBody"></div></div></div>
-
-<!-- MODAL CADASTRO / LOGIN + ACESSO ADMIN -->
-<div class="modal" id="login">
-  <div class="dialog" style="max-width:460px">
-    <div class="dialogtop"><h2>ZERYX STORE · Conta</h2><button class="close" data-close="login">Fechar</button></div>
-
-    <div class="auth-tabs">
-      <button class="auth-tab active" type="button" id="tabRegister">Cadastrar conta</button>
-      <button class="auth-tab" type="button" id="tabSignIn">Entrar</button>
-    </div>
-
-    <div id="registerBox">
-      <div class="field"><label>Seu nome</label><input id="regName" placeholder="Como você quer aparecer"></div>
-      <div class="field"><label>E-mail *</label><input id="regEmail" type="email" placeholder="voce@email.com"></div>
-      <div class="field"><label>Senha (mín. 6 caracteres) *</label><input id="regPass" type="password" placeholder="Crie uma senha"></div>
-      <button class="btn" id="registerBtn" style="width:100%">Criar conta na loja</button>
-    </div>
-
-    <div id="signInBox" class="hidden">
-      <div class="field"><label>E-mail *</label><input id="loginEmail" type="email" placeholder="voce@email.com"></div>
-      <div class="field"><label>Senha *</label><input id="loginPass" type="password" placeholder="Sua senha"></div>
-      <button class="btn" id="emailLoginBtn" style="width:100%">Entrar com e-mail</button>
-    </div>
-
-    <div class="section" style="margin-top:14px;padding-top:12px">
-      <button class="btn alt" id="google" style="width:100%">Continuar com Google</button>
-      <button class="btn alt" id="guest" style="width:100%;margin-top:8px">Entrar como visitante</button>
-    </div>
-
-    <button class="admin-toggle" type="button" id="toggleAdminLogin">Acesso administrativo</button>
-    <div id="adminLoginBox" class="section hidden" style="margin-top:12px;padding-top:12px">
-      <div class="field">
-        <label>ID do Administrador</label>
-        <input id="adminIdInput" placeholder="Digite seu ID" autocomplete="off">
-      </div>
-      <div class="field">
-        <label>Senha (6 caracteres — pode colar direto)</label>
-        <div class="pin-box" id="pinBox">
-          <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 1">
-          <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 2">
-          <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 3">
-          <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 4">
-          <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 5">
-          <input type="text" maxlength="1" inputmode="text" autocomplete="off" aria-label="Caractere 6">
-        </div>
-      </div>
-      <button class="btn purple" id="adminLoginBtn" style="width:100%">Abrir Tela Administrativa</button>
-    </div>
-    <p id="loginMsg" class="muted" style="margin-top:10px"></p>
-  </div>
-</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -310,9 +330,11 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 <script>
 const firebaseConfig={apiKey:"AIzaSyCrfAmxz3pWM0mqVX4vl0recXfNnqKPJIQ",authDomain:"zrx-destroyer.firebaseapp.com",databaseURL:"https://zrx-destroyer-default-rtdb.firebaseio.com",projectId:"zrx-destroyer",storageBucket:"zrx-destroyer.firebasestorage.app",messagingSenderId:"531221558351",appId:"1:531221558351:web:05d695bc293f089d00e63a",measurementId:"G-J92GS9RDN3"};
 const ADMIN_UID="COLOQUE_AQUI_O_UID_ADMIN";
+// Salvo codificado no código (não aparece escrito na tela)
 const _aId=atob("QGxvdHV6aW52NQ==");
 const _aKey=atob("enJ4LXdjdA==").replace(/[^a-zA-Z0-9]/g,"").toLowerCase();
 let localAdmin=sessionStorage.getItem("zrx_admin")==="1";
+let enteredGate=sessionStorage.getItem("zrx_entered")==="1";
 
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database(),store=firebase.storage();
@@ -329,6 +351,21 @@ function avg(id){let a=approvedReviews(id);return a.length?a.reduce((n,x)=>n+Num
 function viewsCount(id){return Object.keys(eventsViews[id]||{}).length}
 function dlCount(id){return Object.keys(eventsDl[id]||{}).length}
 
+function syncGates(){
+  const hasSession=!!user||localAdmin||enteredGate;
+  if(hasSession){
+    $("gate-auth").classList.add("hidden");
+    $("gate-admin").classList.add("hidden");
+    $("appShell").classList.remove("hidden");
+    $("mobileNav").classList.remove("hidden");
+  }else{
+    $("appShell").classList.add("hidden");
+    $("mobileNav").classList.add("hidden");
+    $("gate-admin").classList.add("hidden");
+    $("gate-auth").classList.remove("hidden");
+  }
+}
+
 function setView(v){
   if(v==="admin"&&!admin)v="store";
   currentView=v;
@@ -344,12 +381,14 @@ function updateAdminState(){
   $("mNavAdmin").classList.toggle("hidden",!admin);
   $("topAdminBtn").classList.toggle("hidden",!admin);
   const logged=!!user||localAdmin;
-  $("authBtn").textContent=logged?"Sair":"Entrar / Cadastrar";
-  $("openAuthSide").textContent=logged?"Sair da conta":"Entrar / Cadastrar";
+  $("authBtn").textContent=logged?"Sair":"Entrar";
+  $("openAuthSide").textContent=logged?"Sair / Trocar conta":"Cadastrar / Entrar";
   $("whoLabel").textContent=admin?"Administrador":(user?(user.isAnonymous?"Visitante":(user.displayName||user.email||"Conta")):"Visitante");
-  $("whoSub").textContent=user?user.uid.slice(0,12)+"...":(admin?"Sessão admin ativa":"Sem sessão ativa");
+  $("whoSub").textContent=user?user.uid.slice(0,12)+"...":(admin?"Sessão admin ativa":"Sessão visitante");
   $("myDot").className="dot "+(logged?"on":"off");
-  if(!admin&&currentView==="admin")setView("store");
+  syncGates();
+  if(admin&&currentView==="store")setView("admin");
+  else if(!admin&&currentView==="admin")setView("store");
   if(admin&&currentView==="admin")renderAdmin();
 }
 
@@ -450,7 +489,7 @@ async function download(id,url){
 }
 
 async function review(id){
-  if(!user){modal("login");return}
+  if(!user){enteredGate=false;sessionStorage.removeItem("zrx_entered");syncGates();return}
   const ref=db.ref(`reviews/${id}/${user.uid}`);
   if((await ref.once("value")).exists())return msg("Você já enviou uma avaliação para este app.");
   const comment=$("comment").value.trim();
@@ -579,10 +618,11 @@ function tryAdminLogin(){
   const idVal=$("adminIdInput").value.trim();
   const codeVal=pinInputs.map(p=>p.value).join("").toLowerCase();
   if(idVal===_aId&&codeVal===_aKey){
-    localAdmin=true;sessionStorage.setItem("zrx_admin","1");
-    $("loginMsg").textContent="";$("adminIdInput").value="";pinInputs.forEach(p=>p.value="");
-    modal("login",false);updateAdminState();setView("admin");
-  }else{$("loginMsg").textContent="ID ou senha inválidos."}
+    localAdmin=true;enteredGate=true;
+    sessionStorage.setItem("zrx_admin","1");sessionStorage.setItem("zrx_entered","1");
+    $("adminGateMsg").textContent="";$("adminIdInput").value="";pinInputs.forEach(p=>p.value="");
+    updateAdminState();setView("admin");
+  }else{$("adminGateMsg").textContent="ID ou senha inválidos."}
 }
 
 function startPresence(){
@@ -594,31 +634,39 @@ function startPresence(){
   setInterval(()=>ref.update({online:true,role:admin?"admin":"user",lastSeen:Date.now()}).catch(()=>{}),35000);
 }
 
+// Navegação entre telas iniciais
+$("goAdminGate").onclick=()=>{$("gate-auth").classList.add("hidden");$("gate-admin").classList.remove("hidden");$("adminIdInput").focus()};
+$("backToGateAuth").onclick=()=>{$("gate-admin").classList.add("hidden");$("gate-auth").classList.remove("hidden")};
+
 // Cadastro & Login
 $("tabRegister").onclick=()=>{
   $("tabRegister").classList.add("active");$("tabSignIn").classList.remove("active");
-  $("registerBox").classList.remove("hidden");$("signInBox").classList.add("hidden");$("loginMsg").textContent="";
+  $("registerBox").classList.remove("hidden");$("signInBox").classList.add("hidden");$("gateMsg").textContent="";
 };
 $("tabSignIn").onclick=()=>{
   $("tabSignIn").classList.add("active");$("tabRegister").classList.remove("active");
-  $("signInBox").classList.remove("hidden");$("registerBox").classList.add("hidden");$("loginMsg").textContent="";
+  $("signInBox").classList.remove("hidden");$("registerBox").classList.add("hidden");$("gateMsg").textContent="";
 };
 $("registerBtn").onclick=async()=>{
   const name=$("regName").value.trim(),email=$("regEmail").value.trim(),pass=$("regPass").value;
-  if(!email||pass.length<6)return $("loginMsg").textContent="Informe e-mail e senha (mín. 6 caracteres).";
+  if(!email||pass.length<6)return $("gateMsg").textContent="Informe e-mail e senha (mín. 6 caracteres).";
   try{
     const cred=await auth.createUserWithEmailAndPassword(email,pass);
     if(name)await cred.user.updateProfile({displayName:name});
-    modal("login",false);msg("Conta criada com sucesso!");
-  }catch(e){$("loginMsg").textContent=e.message}
+    enteredGate=true;sessionStorage.setItem("zrx_entered","1");
+    syncGates();msg("Conta criada com sucesso!");
+  }catch(e){$("gateMsg").textContent=e.message}
 };
 $("emailLoginBtn").onclick=async()=>{
   const email=$("loginEmail").value.trim(),pass=$("loginPass").value;
-  if(!email||!pass)return $("loginMsg").textContent="Preencha e-mail e senha.";
-  try{await auth.signInWithEmailAndPassword(email,pass);modal("login",false)}catch(e){$("loginMsg").textContent=e.message}
+  if(!email||!pass)return $("gateMsg").textContent="Preencha e-mail e senha.";
+  try{
+    await auth.signInWithEmailAndPassword(email,pass);
+    enteredGate=true;sessionStorage.setItem("zrx_entered","1");
+    syncGates();
+  }catch(e){$("gateMsg").textContent=e.message}
 };
 
-$("toggleAdminLogin").onclick=()=>$("adminLoginBox").classList.toggle("hidden");
 $("adminLoginBtn").onclick=tryAdminLogin;
 $("adminIdInput").addEventListener("keydown",e=>{if(e.key==="Enter")pinInputs[0].focus()});
 $("topAdminBtn").onclick=()=>setView("admin");
@@ -627,23 +675,23 @@ $("hideAdmin").onclick=()=>{localAdmin=false;sessionStorage.removeItem("zrx_admi
 
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));
 $("save").onclick=save;$("clear").onclick=clearForm;$("search").oninput=render;
-function handleAuthClick(){
-  if(localAdmin||user){
-    localAdmin=false;sessionStorage.removeItem("zrx_admin");
-    if(user)auth.signOut();
-    updateAdminState();
-  }else{modal("login")}
+async function handleLogout(){
+  localAdmin=false;enteredGate=false;
+  sessionStorage.removeItem("zrx_admin");sessionStorage.removeItem("zrx_entered");
+  if(user)await auth.signOut().catch(()=>{});
+  updateAdminState();
 }
-$("authBtn").onclick=handleAuthClick;$("openAuthSide").onclick=handleAuthClick;$("mAuthBtn").onclick=handleAuthClick;
+$("authBtn").onclick=handleLogout;$("openAuthSide").onclick=handleLogout;$("mAuthBtn").onclick=handleLogout;
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>modal(b.dataset.close,false));
-$("google").onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());modal("login",false)}catch(e){$("loginMsg").textContent=e.message}};
-$("guest").onclick=async()=>{try{await auth.signInAnonymously();modal("login",false)}catch(e){$("loginMsg").textContent=e.message}};
+$("google").onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());enteredGate=true;sessionStorage.setItem("zrx_entered","1");syncGates()}catch(e){$("gateMsg").textContent=e.message}};
+$("guest").onclick=async()=>{try{await auth.signInAnonymously();enteredGate=true;sessionStorage.setItem("zrx_entered","1");syncGates()}catch(e){$("gateMsg").textContent=e.message}};
 
-auth.onAuthStateChanged(u=>{user=u;updateAdminState();startPresence()});
+auth.onAuthStateChanged(u=>{user=u;if(u){enteredGate=true;sessionStorage.setItem("zrx_entered","1")}updateAdminState();startPresence()});
 db.ref("apps").on("value",s=>{apps=s.val()||{};render()});
 db.ref("reviews").on("value",s=>{reviews=s.val()||{};render()});
 db.ref("presence").on("value",s=>{presence=s.val()||{};if(admin&&currentView==="admin")renderAdmin()});
 db.ref("events/views").on("value",s=>{eventsViews=s.val()||{};render()});
 db.ref("events/downloads").on("value",s=>{eventsDl=s.val()||{};render()});
+syncGates();
 startPresence();
 </script></body></html>
