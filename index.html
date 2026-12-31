@@ -25,11 +25,11 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .main-col{display:flex;flex-direction:column;min-width:0}
 .top{position:sticky;top:0;background:#090a0ee6;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:15}
 .top-in{max-width:1320px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
-.burger{background:var(--p2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 11px;font-size:16px;line-height:1}
-.search{flex:1;max-width:560px}
+.burger{background:var(--p2);border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 11px;font-size:16px;line-height:1;flex-shrink:0}
+.search{flex:1;max-width:560px;min-width:0}
 .search input,.field input,.field textarea,.field select{width:100%;background:#0b0d14;color:var(--t);border:1px solid var(--line);border-radius:11px;padding:10px 12px;outline:none}
 .search input:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--r)}
-.btn{background:linear-gradient(135deg,var(--r),#b91c3c);color:#fff;border:0;border-radius:11px;padding:10px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn{background:linear-gradient(135deg,var(--r),#b91c3c);color:#fff;border:0;border-radius:11px;padding:10px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 .btn.alt{background:var(--p2);border:1px solid var(--line);color:var(--t)}
 .btn.purple{background:linear-gradient(135deg,#7e22ce,#db2777);color:#fff}
 .btn.red{background:#4b1921;color:#ffd5dc}
@@ -47,12 +47,14 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}
 .app{background:var(--p);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 .app:hover{transform:translateY(-2px);border-color:#5a3147}
-.cover{height:150px;background:linear-gradient(135deg,#241933,#11141f);display:grid;place-items:center;position:relative}
-.cover img{width:100%;height:100%;object-fit:cover}
-.cover span{font-size:44px;color:#7d859c}
-.badge-v{position:absolute;top:10px;right:10px;background:#090a0ecc;border:1px solid var(--line);padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
-.body{padding:13px;display:flex;flex-direction:column;flex:1}
-.body h3{margin:0;font-size:16px}
+/* Foto quadrada limpa, sem sombra nem sobreposição */
+.cover{width:100%;aspect-ratio:1/1;background:#0e111a;display:grid;place-items:center;overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover span{font-size:46px;color:#7d859c}
+.body{padding:13px;display:flex;flex-direction:column;flex:1;position:relative;z-index:2;background:var(--p)}
+.title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.body h3{margin:0;font-size:16px;line-height:1.25}
+.badge-v{flex-shrink:0;background:var(--p2);border:1px solid var(--line);padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;color:var(--m)}
 .meta{font-size:12px;color:var(--m);margin:5px 0}
 .stars{color:var(--gold);font-size:13px}
 .body p{font-size:12.5px;color:var(--m);margin:8px 0 12px;flex:1}
@@ -116,15 +118,14 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
   body{padding-bottom:68px}
 }
 @media(max-width:600px){
-  .top-in{flex-wrap:wrap;padding:10px 12px}
-  .brand-m{font-weight:950;letter-spacing:1.5px;font-size:17px}
+  .top-in{flex-wrap:wrap;padding:10px 12px;gap:8px}
+  .brand-m{font-weight:950;letter-spacing:1.2px;font-size:15px;margin-right:auto}
   .brand-m b{color:var(--r)}
-  .search{order:3;flex-basis:100%;max-width:none}
+  .search{order:4;flex-basis:100%;max-width:none}
   .wrap{padding:12px}
   .hero{padding:18px}
   .mark{display:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .cover{height:118px}
   .body{padding:9px}
   .body h3{font-size:14px}
   .actions{flex-direction:column}
@@ -296,7 +297,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
             <div class="field"><label>Descrição</label><textarea id="description" maxlength="500" placeholder="Descreva o app..."></textarea></div>
             <div class="two">
               <div class="field"><label>Versão *</label><input id="version" placeholder="1.0.0"></div>
-              <div class="field"><label>Foto / Capa</label><input id="image" type="file" accept="image/*"></div>
+              <div class="field"><label>Foto / Capa (quadrada)</label><input id="image" type="file" accept="image/*"></div>
             </div>
             <div class="field"><label>Arquivo APK *</label><input id="apk" type="file" accept=".apk"></div>
             <div class="apk-box" id="apkPreview">Nenhum arquivo APK selecionado.</div>
@@ -310,10 +311,10 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 
           <div class="card">
             <h3>Prévia de como vai ficar na loja</h3>
-            <article class="app" style="margin-top:10px">
-              <div class="cover"><img id="prevImg" class="hidden" alt="Prévia"><span id="prevIcon">▣</span><span class="badge-v" id="prevVer">v1.0.0</span></div>
+            <article class="app" style="margin-top:10px;max-width:290px">
+              <div class="cover"><img id="prevImg" class="hidden" alt="Prévia"><span id="prevIcon">▣</span></div>
               <div class="body">
-                <h3 id="prevName">Nome do aplicativo</h3>
+                <div class="title-row"><h3 id="prevName">Nome do aplicativo</h3><span class="badge-v" id="prevVer">v1.0.0</span></div>
                 <div class="meta" id="prevCat">Outros</div>
                 <div class="stars">★★★★★ <span class="muted">Novo (0)</span></div>
                 <p id="prevDesc">Descrição do aplicativo aparecerá aqui.</p>
@@ -325,19 +326,15 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 
         <!-- SUB-TELA 2: APPS -->
         <div class="card hidden" id="atab-apps"><h3>Aplicativos cadastrados</h3><div id="adminApps"></div></div>
-
         <!-- SUB-TELA 3: PRESENÇA -->
         <div class="card hidden" id="atab-presence"><h3>Presença em tempo real (Online / Offline)</h3><div id="presenceList"></div></div>
-
         <!-- SUB-TELA 4: RANKINGS -->
         <div class="panel-grid hidden" id="atab-rankings">
           <div class="card"><h3>Mais visualizados</h3><div id="adminRankViews"></div></div>
           <div class="card"><h3>Mais estrelas &amp; comentários</h3><div id="adminRankStars"></div></div>
         </div>
-
         <!-- SUB-TELA 5: MODERAÇÃO -->
         <div class="card hidden" id="atab-moderation"><h3>Moderação de comentários</h3><div id="moderation"></div></div>
-
         <!-- SUB-TELA 6: ATIVIDADE -->
         <div class="card hidden" id="atab-activity"><h3>Atividade detalhada da loja</h3><div id="activity"></div></div>
       </section>
@@ -442,9 +439,9 @@ function render(){
   $("apps").innerHTML=list.length?list.map(([id,a])=>{
     const rs=approvedReviews(id),av=avg(id);
     return `<article class="app">
-      <div class="cover">${a.imageUrl?`<img src="${esc(a.imageUrl)}" alt="${esc(a.name)}">`:"<span>▣</span>"}<span class="badge-v">v${esc(a.version||"1.0")}</span></div>
+      <div class="cover">${a.imageUrl?`<img src="${esc(a.imageUrl)}" alt="${esc(a.name)}">`:"<span>▣</span>"}</div>
       <div class="body">
-        <h3>${esc(a.name)}</h3>
+        <div class="title-row"><h3>${esc(a.name)}</h3><span class="badge-v">v${esc(a.version||"1.0")}</span></div>
         <div class="meta">${esc(a.category||"Outros")} · ${viewsCount(id)} views</div>
         <div class="stars">${stars(av)} <span class="muted">${rs.length?av.toFixed(1):"Novo"} (${rs.length})</span></div>
         <p>${esc(a.description||"Aplicativo disponível para download.")}</p>
@@ -576,7 +573,6 @@ function renderAdmin(){
   renderRankings();
 }
 
-// Prévia ao vivo de foto + APK + textos
 function updatePreview(){
   $("prevName").textContent=$("name").value.trim()||"Nome do aplicativo";
   $("prevCat").textContent=$("category").value.trim()||"Outros";
@@ -645,7 +641,6 @@ async function removeApp(id){
   await db.ref("apps/"+id).remove();await db.ref("reviews/"+id).remove();
 }
 
-// 6 quadradinhos senha admin
 const pinInputs=[...document.querySelectorAll("#pinBox input")];
 pinInputs.forEach((inp,i)=>{
   inp.addEventListener("input",()=>{
@@ -682,7 +677,6 @@ function startPresence(){
   setInterval(()=>ref.update({online:true,role:admin?"admin":"user",lastSeen:Date.now()}).catch(()=>{}),35000);
 }
 
-// Drawer 3 barrinhas
 function buildDrawer(){
   $("drawerNav").innerHTML=`
     <button class="nav-btn ${currentView==="store"?"active":""}" data-dview="store">Loja de Apps</button>
